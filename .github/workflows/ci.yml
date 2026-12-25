@@ -26,7 +26,7 @@ jobs:
         run: |
           node build-html.js
           mkdir _site
-          cp index.html core.js ui.js LICENSE SangerWeb.html _site/
+          cp -r index.html core.js ui.js favicon.svg fonts LICENSE SangerWeb.html _site/
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

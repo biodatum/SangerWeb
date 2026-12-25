@@ -22,7 +22,9 @@
       "index.html",
       "core.js",
       "ui.js",
-      "LICENSE"
+      "LICENSE",
+      "fonts/**",
+      "favicon.svg"
     ],
     "win": {
       "target": "portable"

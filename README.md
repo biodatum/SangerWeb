@@ -39,5 +39,7 @@ option) any later version. It is distributed WITHOUT ANY WARRANTY. See the file 
 
 For research and teaching. Not for diagnostic use.
 
+The bundled fonts Inter and Plus Jakarta Sans are under the SIL Open Font License (see `fonts/`).
+
 ## Development
 `node test.js` runs the assembly test. Every push to `main` is tested and then published to GitHub Pages (`.github/workflows/ci.yml`).

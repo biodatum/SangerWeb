@@ -123,7 +123,7 @@ function draw(){
   // sticky header: ruler, reference, consensus
   g.fillStyle=P.bg;g.fillRect(0,0,w,HD);g.fillStyle=P.line;g.fillRect(0,HD-1,w,1);
   for(let c=first;c<last;c++){
-    if(c%10===9){g.font='11px system-ui';g.fillStyle=P.muted;g.fillText(c+1,X(c)+W/2,12);}
+    if(c%10===9){g.font='11px "Inter Variable",system-ui';g.fillStyle=P.muted;g.fillText(c+1,X(c)+W/2,12);}
     if(asm.ref&&asm.ref[c]) cell(c,24,{b:asm.ref[c]});
     const k=cons(c); if(live(c).length||k.edited) cell(c,52,k);
     if(problem(c)){g.fillStyle=P.warn;g.fillRect(X(c),HD-4,W-1,3);}
@@ -132,7 +132,7 @@ function draw(){
     for(const e of sites) for(const h of findSites(k.seq,e)){const x0=X(k.col[h.from]),x1=X(k.col[h.to])+W-1;if(x1<0||x0>w)continue;
       g.fillStyle='#8b5cf633';g.fillRect(x0,54,x1-x0,RH-6);g.fillStyle='#8b5cf6';g.fillRect(x0,54,x1-x0,2);
       const cx=h.cut<k.col.length?X(k.col[h.cut]):x1;g.fillRect(cx-1,48,2,RH);
-      g.font='11px system-ui';g.textAlign='left';g.fillText(e.name,x0,44);g.textAlign='center';}}
+      g.font='11px "Inter Variable",system-ui';g.textAlign='left';g.fillText(e.name,x0,44);g.textAlign='center';}}
   if(sel){const y=sel.row<0?52:rowY(sel.row)-sy, a=Math.min(sel.col,sel.end),b=Math.max(sel.col,sel.end);
     if(sel.row<0||y>=HD-RH){g.strokeStyle=P.accent;g.lineWidth=2;g.strokeRect(X(a),y+2,(b-a+1)*W-1,RH-6);}}
   drawNames();
@@ -523,4 +523,5 @@ $('demo2').onclick=demo;
 let saved;try{saved=localStorage.getItem('theme');}catch{}
 document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');palette();
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();load(e.dataTransfer.files);});
+document.fonts.ready.then(()=>draw()); // canvas text drawn before the font arrived
 })();
