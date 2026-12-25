@@ -1,0 +1,38 @@
+{
+  "name": "sangerweb",
+  "version": "0.7.0",
+  "description": "Biodatum SangerWeb: Sanger trace viewer, editor and consensus builder",
+  "author": "Sergio Vargas (https://biodatum.io)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js",
+    "html": "node build-html.js",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "de.sangerweb.app",
+    "productName": "Biodatum SangerWeb",
+    "files": [
+      "main.js",
+      "index.html",
+      "core.js",
+      "ui.js",
+      "LICENSE"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "license": "GPL-3.0-or-later"
+}
